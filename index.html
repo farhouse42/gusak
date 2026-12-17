@@ -3,111 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ranking Güsak</title>
+<title>ElMus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#141415; --panel:#19191b; --raised:#232325;
-  --line:rgba(237,237,237,.08);
-  --ink:#ededed; --ink-2:#a1a1a6; --muted:#85858b;
-  --gold:#e8b64c; --on-gold:#1a1405;
-  --neg:#e5484d;
-  --ease:cubic-bezier(.22,1,.36,1);
+  /* Floodlit night: same tokens as LaQuini */
+  --bg:#121214; --surface:#1a1a1d; --raised:#222226;
+  --text:#eceae4; --text-2:#a3a19a; --text-3:#73726d;
+  --line:rgba(236,234,228,.08); --line-strong:rgba(236,234,228,.16);
+  --accent:#e8c547; --on-accent:#121214;
+  --up:#5fb27f; --down:#d0705c;
+  --font-ui:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-num:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg)}
-body{font-family:'Inter',sans-serif;font-size:14px;line-height:20px;color:var(--ink);min-height:100vh;padding-bottom:64px}
-.wrap{max-width:760px;margin:0 auto;padding:32px 16px 0}
-header.hero{padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:12px;line-height:16px;color:var(--muted);letter-spacing:.01em}
-h1{font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:36px;font-weight:500;margin:8px 0 0}
-.sub{color:var(--ink-2);margin-top:8px;max-width:36rem}
-.sub strong{font-weight:500;color:var(--ink)}
-section{margin-bottom:40px}
-.section-title{font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:24px;font-weight:500;margin-bottom:12px;display:flex;align-items:baseline;gap:8px}
-.section-title .count{font-family:'Inter',sans-serif;font-size:12px;font-weight:400;color:var(--muted)}
-.board,.pending,form.match-form,.hist-item{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{
+  font-family:var(--font-ui);font-size:14px;line-height:1.4;color:var(--text);
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:32px 24px 64px}
+
+/* Header: wordmark and one line */
+header.hero{margin-bottom:24px}
+h1{font-size:32px;line-height:1.1;font-weight:600}
+h1 .la{font-weight:400}
+.sub{margin-top:8px;font-size:14px;color:var(--text-2);max-width:36rem}
+.sub strong{font-weight:500;color:var(--text)}
+
+section{margin-bottom:32px}
+.section-title{font-size:16px;line-height:24px;font-weight:600;margin-bottom:12px;display:flex;align-items:baseline;gap:8px}
+.section-title .count{font-size:12px;font-weight:400;color:var(--text-2)}
+
+/* Cards */
+.board,.pending,form.match-form,.hist-item{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.board,.pending,form.match-form{animation:rise .4s var(--ease) both}
 .board{overflow:hidden}
-.board-head,.row{display:grid;grid-template-columns:24px 32px 1fr 56px 56px;align-items:center;gap:12px;padding:0 16px}
-.board-head{height:36px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* Leaderboard */
+.board-head,.row{display:grid;grid-template-columns:24px 32px 1fr 56px 64px;align-items:center;gap:12px;padding:0 16px}
+.board-head{height:40px;border-bottom:1px solid var(--line-strong);font-size:12px;font-weight:500;color:var(--text-2)}
 .board-head .h-pct,.board-head .h-elo{text-align:right}
 .row{min-height:56px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:none}
-.rank{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:14px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
-.row.first .rank,.row.first .elo{color:var(--gold)}
-.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600}
+.row.first{box-shadow:inset 3px 0 0 var(--accent)}
+.rank{font-family:var(--font-num);font-size:13px;color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums}
+.row.first .rank,.row.first .elo{color:var(--accent)}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
 .name{font-weight:500}
-.record{color:var(--muted);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
-.pct{font-size:12px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
-.elo{font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:20px;line-height:24px;text-align:right;font-variant-numeric:tabular-nums}
-.empty,.loading{padding:24px 16px;text-align:center;color:var(--muted)}
-.pending{padding:4px 16px}
-.pending-row{display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--line)}
+.record{color:var(--text-2);font-size:12px;line-height:16px;font-variant-numeric:tabular-nums}
+.pct{font-family:var(--font-num);font-size:12px;color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums}
+.elo{font-family:var(--font-num);font-weight:500;font-size:18px;line-height:24px;text-align:right;font-variant-numeric:tabular-nums}
+.empty,.loading{padding:24px 16px;text-align:center;color:var(--text-2)}
+
+/* Not yet ranked */
+.pending{padding:0 16px}
+.pending-row{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid var(--line)}
 .pending-row:last-child{border-bottom:none}
 .pname{font-weight:500}
-.pprog{color:var(--muted);font-variant-numeric:tabular-nums}
+.pprog{font-family:var(--font-num);font-size:13px;color:var(--text-2);font-variant-numeric:tabular-nums}
+
+/* Form */
 form.match-form{padding:16px;display:flex;flex-direction:column;gap:16px}
 .team-block{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--raised)}
-.team-label{font-size:12px;line-height:16px;color:var(--ink-2);margin-bottom:8px}
+.team-label{font-size:12px;line-height:16px;color:var(--text-2);margin-bottom:8px}
 .team-pair{display:flex;gap:8px}
 .team-pair .field{flex:1;display:flex;flex-direction:column;gap:8px}
-.vs-divider{text-align:center;color:var(--muted);font-size:12px;line-height:16px}
-label{display:block;font-size:12px;line-height:16px;color:var(--ink-2);margin-bottom:8px}
-input[type=text],input[type=date],select{width:100%;height:40px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:0 12px;border-radius:8px;font:inherit;transition:border-color .15s var(--ease)}
-input:hover,select:hover{border-color:rgba(237,237,237,.16)}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2385858b' stroke-width='1.5'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
-select:invalid{color:var(--muted)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vs-divider{text-align:center;color:var(--text-2);font-size:12px;line-height:16px}
+label{display:block;font-size:12px;line-height:16px;color:var(--text-2);margin-bottom:8px}
+input[type=text],input[type=date],select{width:100%;height:40px;background:var(--bg);border:1px solid var(--line-strong);color:var(--text);padding:0 12px;border-radius:8px;font:inherit;transition:border-color .15s var(--ease)}
+input::placeholder{color:var(--text-2)}
+input:hover,select:hover{border-color:rgba(236,234,228,.28)}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a3a19a' stroke-width='1.5'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+select:invalid{color:var(--text-2)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .winner-row{display:flex;gap:8px}
-.winner-btn{flex:1;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--raised);color:var(--ink-2);font:inherit;font-weight:500;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease)}
-.winner-btn:hover{color:var(--ink)}
-.winner-btn.active{border-color:var(--gold);color:var(--gold);background:var(--bg)}
-.submit-btn{height:44px;background:var(--gold);color:var(--on-gold);border:none;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.winner-btn{flex:1;height:40px;border-radius:8px;border:1px solid var(--line-strong);background:var(--raised);color:var(--text-2);font:inherit;font-weight:500;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease)}
+.winner-btn:hover{color:var(--text)}
+.winner-btn.active{border-color:var(--accent);color:var(--accent);background:var(--bg)}
+.submit-btn{height:44px;background:var(--accent);color:var(--on-accent);border:none;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;transition:opacity .15s var(--ease),transform .15s var(--ease)}
 .submit-btn:hover:not(:disabled){opacity:.9}
 .submit-btn:active:not(:disabled){transform:scale(.98)}
 .submit-btn:disabled{opacity:.5;cursor:default}
-.form-msg{font-size:12px;line-height:16px;color:var(--neg);min-height:16px}
+.form-msg{font-size:12px;line-height:16px;color:var(--down);min-height:16px}
+
+/* History */
 .hist-item{padding:12px 16px;margin-bottom:8px}
 .hist-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .hist-main{display:flex;flex-direction:column;gap:4px}
-.hist-date{font-size:12px;line-height:16px;color:var(--muted)}
-.hist-match{line-height:20px;font-variant-numeric:tabular-nums}
+.hist-date{font-family:var(--font-num);font-size:12px;line-height:16px;color:var(--text-2)}
+.hist-match{line-height:20px}
 .hist-match .win{font-weight:500}
-.hist-match .lose{color:var(--ink-2)}
-.hist-match .d{color:var(--muted);font-size:12px}
-.del-btn{background:none;border:1px solid var(--line);color:var(--ink-2);height:32px;padding:0 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;flex-shrink:0;white-space:nowrap;transition:color .15s var(--ease),border-color .15s var(--ease)}
-.del-btn:hover:not(:disabled){border-color:var(--neg);color:var(--neg)}
+.hist-match .lose{color:var(--text-2)}
+.hist-match .d{font-family:var(--font-num);font-size:12px;font-variant-numeric:tabular-nums}
+.hist-match .d.up{color:var(--up)}
+.hist-match .d.down{color:var(--down)}
+.del-btn{background:none;border:1px solid var(--line-strong);color:var(--text-2);height:32px;padding:0 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;flex-shrink:0;white-space:nowrap;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.del-btn:hover:not(:disabled){border-color:var(--down);color:var(--down)}
 .del-btn:disabled{opacity:.5;cursor:default}
 .vote-dots{display:flex;gap:4px;margin-top:8px}
-.vote-dot{width:8px;height:8px;border-radius:50%;background:var(--raised)}
-.vote-dot.filled{background:var(--neg)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line);padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease);max-width:88%;text-align:center;z-index:50}
+.vote-dot{width:8px;height:8px;border-radius:50%;background:var(--raised);border:1px solid var(--line)}
+.vote-dot.filled{background:var(--down);border-color:var(--down)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line-strong);padding:8px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s var(--ease);max-width:88%;text-align:center;z-index:50}
 .toast.show{opacity:1}
-.debug-box{font-size:12px;line-height:16px;color:var(--neg);background:var(--panel);border:1px solid var(--neg);border-radius:8px;padding:8px 12px;display:none;word-break:break-word}
+.debug-box{font-size:12px;line-height:16px;color:var(--down);background:var(--surface);border:1px solid var(--down);border-radius:8px;padding:8px 12px;display:none;word-break:break-word}
 .debug-box.show{display:block}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 @media(max-width:560px){
-  .wrap{padding-left:12px;padding-right:12px}
-  .board-head,.row{grid-template-columns:20px 32px 1fr 44px 48px;gap:8px;padding:0 12px}
+  .wrap{padding:12px 16px 48px}
+  header.hero{margin-bottom:16px}
+  h1{font-size:24px}
+  .sub{margin-top:4px;font-size:13px}
+  section{margin-bottom:24px}
+  .board-head,.row{grid-template-columns:20px 32px 1fr 44px 52px;gap:8px;padding:0 12px}
   .elo{font-size:16px}
   .team-pair{flex-direction:column}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Güsak · Mus · 2 contra 2</div>
-    <h1>Güsak</h1>
-    <div class="sub">Ranking ELO del mus. Hacen falta <strong id="min-label"></strong> partidas jugadas para aparecer en la clasificación</div>
+    <h1><span class="la">El</span>Mus</h1>
+    <p class="sub">Ranking ELO del mus 2 contra 2. Hacen falta <strong id="min-label"></strong> partidas para aparecer en la clasificación</p>
   </header>
 
   <section>
     <div class="section-title">Clasificación <span class="count" id="board-count"></span></div>
     <div class="board">
       <div class="board-head"><span></span><span></span><span>Jugador</span><span class="h-pct">Victorias</span><span class="h-elo">ELO</span></div>
-      <div id="board"><div class="loading">Cargando ranking…</div></div>
+      <div id="board"><div class="loading">Cargando ranking</div></div>
     </div>
   </section>
 
@@ -150,7 +183,7 @@ select:invalid{color:var(--muted)}
 
   <section>
     <div class="section-title">Historial <span class="count" id="hist-count"></span></div>
-    <div id="history"><div class="loading">Cargando historial…</div></div>
+    <div id="history"><div class="loading">Cargando historial</div></div>
   </section>
 </div>
 <div class="toast" id="toast"></div>
@@ -436,9 +469,9 @@ function renderHistory(perMatchDelta){
         <div class="hist-main">
           <div class="hist-date">${formatDate(m.date)}</div>
           <div class="hist-match">
-            <span class="win">${escapeHtml(winTeam.join(' y '))}</span> <span class="d">+${winDelta}</span>
+            <span class="win">${escapeHtml(winTeam.join(' y '))}</span> <span class="d up">+${winDelta}</span>
             ganaron a
-            <span class="lose">${escapeHtml(loseTeam.join(' y '))}</span> <span class="d">${loseDelta}</span>
+            <span class="lose">${escapeHtml(loseTeam.join(' y '))}</span> <span class="d down">${String(loseDelta).replace('-','−')}</span>
           </div>
         </div>
         <button class="del-btn" data-id="${m.id}" ${iVoted ? 'disabled' : ''}>${iVoted ? `Votado (${votes}/${VOTES_NEEDED})` : `Eliminar (${votes}/${VOTES_NEEDED})`}</button>
